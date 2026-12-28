@@ -22,17 +22,32 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          api-level: 34
-          build-tools: '34.0.0'
-
-      - name: Accept Android SDK licenses
+      - name: Install Android SDK command-line tools
         run: |
-          mkdir -p $ANDROID_HOME/licenses
-          echo "24333f8a63b6825ea9c5514f83c2829b004d1fee" > $ANDROID_HOME/licenses/android-sdk-license
-          echo "84831b9409646a918e30573bab4c9c91346d8abd" > $ANDROID_HOME/licenses/android-sdk-preview-license
+          echo "Installing Android SDK command-line tools..."
+          mkdir -p $HOME/android-sdk
+          cd $HOME/android-sdk
+          curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o cmdtools.zip
+          unzip -q cmdtools.zip
+          mkdir -p cmdline-tools/latest
+          mv cmdline-tools/* cmdline-tools/latest/ 2>/dev/null || true
+          # Handle the case where unzip creates cmdline-tools/cmdline-tools/
+          if [ -d cmdline-tools/cmdline-tools ]; then
+            mv cmdline-tools/cmdline-tools/* cmdline-tools/latest/
+            rm -rf cmdline-tools/cmdline-tools
+          fi
+          rm cmdtools.zip
+          echo "ANDROID_HOME=$HOME/android-sdk" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=$HOME/android-sdk" >> $GITHUB_ENV
+          echo "PATH=$HOME/android-sdk/cmdline-tools/latest/bin:$PATH" >> $GITHUB_ENV
+          echo "SDK installed. Listing tools:"
+          ls -la $HOME/android-sdk/cmdline-tools/latest/bin/ 2>&1 || echo "No tools found"
+
+      - name: Install Android SDK components
+        run: |
+          echo "y" | sdkmanager --licenses || true
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" || echo "SDK component install failed"
+          sdkmanager --list_installed || true
 
       - name: Make gradlew executable
         run: chmod +x gradlew
