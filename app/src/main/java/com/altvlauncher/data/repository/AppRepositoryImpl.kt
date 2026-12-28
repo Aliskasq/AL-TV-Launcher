@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.util.Log
 import com.altvlauncher.data.database.AppDatabase
 import com.altvlauncher.data.database.entity.AppEntity
+import com.altvlauncher.data.database.entity.CategoryEntity
 import com.altvlauncher.domain.model.AppInfo
 import com.altvlauncher.domain.model.AppCategory
 import com.altvlauncher.domain.repository.AppRepository
@@ -29,7 +30,7 @@ class AppRepositoryImpl(private val context: Context) : AppRepository {
             emit(entities.map { entityToAppInfo(it) })
         } catch (e: Exception) {
             Log.e(TAG, "Database error in getApps", e)
-            emit(emptyList()) // Return empty list instead of crashing
+            emit(emptyList())
         }
     }
 
@@ -66,7 +67,9 @@ class AppRepositoryImpl(private val context: Context) : AppRepository {
             if (intent != null) {
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 context.startActivity(intent)
-                safeUpdateLastLaunched(packageName, System.currentTimeMillis())
+                CoroutineScope(Dispatchers.IO).launch {
+                    safeUpdateLastLaunched(packageName, System.currentTimeMillis())
+                }
                 true
             } else {
                 false
@@ -78,11 +81,15 @@ class AppRepositoryImpl(private val context: Context) : AppRepository {
     }
 
     override fun hideApp(packageName: String) {
-        safeUpdateHidden(packageName, true)
+        CoroutineScope(Dispatchers.IO).launch {
+            safeUpdateHidden(packageName, true)
+        }
     }
 
     override fun showApp(packageName: String) {
-        safeUpdateHidden(packageName, false)
+        CoroutineScope(Dispatchers.IO).launch {
+            safeUpdateHidden(packageName, false)
+        }
     }
 
     override fun toggleFavorite(packageName: String) {
@@ -104,7 +111,6 @@ class AppRepositoryImpl(private val context: Context) : AppRepository {
     }
 
     override fun uninstallApp(packageName: String): Boolean {
-        // Never allow uninstalling system apps
         if (isSystemApp(packageName)) {
             Log.w(TAG, "Refusing to uninstall system app: $packageName")
             return false
@@ -120,9 +126,9 @@ class AppRepositoryImpl(private val context: Context) : AppRepository {
         }
     }
 
-    // ============ Safe DB wrappers with error handling ============
+    // ============ Safe DB wrappers (suspend, with error handling) ============
 
-    private fun safeGetAllApps(): List<AppEntity> {
+    private suspend fun safeGetAllApps(): List<AppEntity> {
         return try {
             db.appDao().getAllApps().first()
         } catch (e: Exception) {
@@ -131,7 +137,7 @@ class AppRepositoryImpl(private val context: Context) : AppRepository {
         }
     }
 
-    private fun safeGetAllCategories(): List<com.altvlauncher.data.database.entity.CategoryEntity> {
+    private suspend fun safeGetAllCategories(): List<CategoryEntity> {
         return try {
             db.categoryDao().getAllCategories().first()
         } catch (e: Exception) {
@@ -140,7 +146,7 @@ class AppRepositoryImpl(private val context: Context) : AppRepository {
         }
     }
 
-    private fun safeGetAppsInCategory(categoryId: Int): List<String> {
+    private suspend fun safeGetAppsInCategory(categoryId: Int): List<String> {
         return try {
             db.categoryDao().getAppsInCategory(categoryId)
         } catch (e: Exception) {
@@ -149,7 +155,7 @@ class AppRepositoryImpl(private val context: Context) : AppRepository {
         }
     }
 
-    private fun safeGetApp(packageName: String): AppEntity? {
+    private suspend fun safeGetApp(packageName: String): AppEntity? {
         return try {
             db.appDao().getApp(packageName)
         } catch (e: Exception) {
@@ -158,27 +164,23 @@ class AppRepositoryImpl(private val context: Context) : AppRepository {
         }
     }
 
-    private fun safeUpdateHidden(packageName: String, hidden: Boolean) {
-        CoroutineScope(Dispatchers.IO).launch {
-            try {
-                if (hidden) {
-                    db.appDao().hideApp(packageName)
-                } else {
-                    db.appDao().showApp(packageName)
-                }
-            } catch (e: Exception) {
-                Log.e(TAG, "Room update hidden failed: $packageName", e)
+    private suspend fun safeUpdateHidden(packageName: String, hidden: Boolean) {
+        try {
+            if (hidden) {
+                db.appDao().hideApp(packageName)
+            } else {
+                db.appDao().showApp(packageName)
             }
+        } catch (e: Exception) {
+            Log.e(TAG, "Room update hidden failed: $packageName", e)
         }
     }
 
-    private fun safeUpdateLastLaunched(packageName: String, timestamp: Long) {
-        CoroutineScope(Dispatchers.IO).launch {
-            try {
-                db.appDao().updateLastLaunched(packageName, timestamp)
-            } catch (e: Exception) {
-                Log.e(TAG, "Room update last launched failed: $packageName", e)
-            }
+    private suspend fun safeUpdateLastLaunched(packageName: String, timestamp: Long) {
+        try {
+            db.appDao().updateLastLaunched(packageName, timestamp)
+        } catch (e: Exception) {
+            Log.e(TAG, "Room update last launched failed: $packageName", e)
         }
     }
 
