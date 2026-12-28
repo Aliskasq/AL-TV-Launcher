@@ -6,14 +6,14 @@ plugins {
 
 android {
     namespace 'com.altvlauncher'
-    compileSdk rootProject.ext.compileSdk ?: 34
+    compileSdk 34
 
     defaultConfig {
         applicationId "com.altvlauncher"
-        minSdk rootProject.ext.minSdk ?: 21
-        targetSdk rootProject.ext.targetSdk ?: 34
-        versionCode rootProject.ext.android_versionCode ?: 1
-        versionName rootProject.ext.android_versionName ?: "1.0.0"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
 
         ndk {
             abiFilters 'armeabi-v7a', 'arm64-v8a'
@@ -25,12 +25,10 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.debug
         }
         debug {
             minifyEnabled false
             shrinkResources false
-            signingConfig signingConfigs.debug
         }
     }
 
