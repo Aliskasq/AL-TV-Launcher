@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base (TV profile: large elements) -->
+    <dimen name="app_card_width">320dp</dimen>
+    <dimen name="app_card_height">420dp</dimen>
+    <dimen name="app_card_corner_radius">24dp</dimen>
+    <dimen name="app_card_elevation">8dp</dimen>
+    <dimen name="app_card_focused_elevation">24dp</dimen>
+    <dimen name="app_icon_size">120dp</dimen>
+    <dimen name="app_icon_focused_size">140dp</dimen>
+    <dimen name="section_header_height">56dp</dimen>
+    <dimen name="section_header_margin_top">24dp</dimen>
+    <dimen name="section_header_margin_start">40dp</dimen>
+    <dimen name="card_spacing_horizontal">32dp</dimen>
+    <dimen name="card_spacing_vertical">40dp</dimen>
+    <dimen name="app_name_text_size">18sp</dimen>
+    <dimen name="app_name_max_lines">2</dimen>
+    <dimen name="section_title_text_size">24sp</dimen>
+    <dimen name="focus_ring_stroke">4dp</dimen>
+    <dimen name="focus_ring_padding">12dp</dimen>
+    <dimen name="brightness_hud_size">240dp</dimen>
+    <dimen name="brightness_hud_corner">24dp</dimen>
+    <dimen name="settings_item_height">56dp</dimen>
+    <dimen name="settings_text_size">16sp</dimen>
+    <dimen name="toolbar_height">56dp</dimen>
+    <dimen name="margin_standard">24dp</dimen>
+    <dimen name="margin_small">12dp</dimen>
+    <dimen name="margin_large">40dp</dimen>
+</resources>

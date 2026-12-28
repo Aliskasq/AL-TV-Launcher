@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App card style -->
+    <style name="Widget.ALTVLauncher.AppCard" parent="android:Widget">
+        <item name="android:background">@drawable/bg_app_card</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+    </style>
+
+    <!-- Focused app card -->
+    <style name="Widget.ALTVLauncher.AppCard.Focused" parent="Widget.ALTVLauncher.AppCard">
+        <item name="android:background">@drawable/bg_app_card_focused</item>
+    </style>
+
+    <!-- Section header -->
+    <style name="Widget.ALTVLauncher.SectionHeader" parent="android:Widget">
+        <item name="android:textSize">@dimen/section_title_text_size</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- App name text -->
+    <style name="Widget.ALTVLauncher.AppName" parent="android:Widget">
+        <item name="android:textSize">@dimen/app_name_text_size</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <!-- Brightness slider -->
+    <style name="Widget.ALTVLauncher.BrightnessSlider" parent="android:Widget">
+        <item name="android:colorAccent">@color/accent</item>
+    </style>

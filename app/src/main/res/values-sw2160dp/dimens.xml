@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 4K TV profile -->
+    <dimen name="app_card_width">400dp</dimen>
+    <dimen name="app_card_height">520dp</dimen>
+    <dimen name="app_card_corner_radius">32dp</dimen>
+    <dimen name="app_card_elevation">12dp</dimen>
+    <dimen name="app_card_focused_elevation">32dp</dimen>
+    <dimen name="app_icon_size">150dp</dimen>
+    <dimen name="app_icon_focused_size">170dp</dimen>
+    <dimen name="section_header_height">72dp</dimen>
+    <dimen name="section_header_margin_top">32dp</dimen>
+    <dimen name="section_header_margin_start">52dp</dimen>
+    <dimen name="card_spacing_horizontal">44dp</dimen>
+    <dimen name="card_spacing_vertical">52dp</dimen>
+    <dimen name="app_name_text_size">24sp</dimen>
+    <dimen name="section_title_text_size">32sp</dimen>
+    <dimen name="focus_ring_stroke">6dp</dimen>
+    <dimen name="focus_ring_padding">16dp</dimen>
+    <dimen name="brightness_hud_size">320dp</dimen>
+    <dimen name="brightness_hud_corner">32dp</dimen>
+    <dimen name="settings_item_height">72dp</dimen>
+    <dimen name="settings_text_size">20sp</dimen>
+    <dimen name="toolbar_height">72dp</dimen>
+    <dimen name="margin_standard">32dp</dimen>
+    <dimen name="margin_small">16dp</dimen>
+    <dimen name="margin_large">52dp</dimen>
+</resources>

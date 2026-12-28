@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="id" name="nav_home" />
+    <item type="id" name="nav_settings" />
+    <item type="id" name="nav_brightness" />
+    <item type="id" name="nav_media" />
+    <item type="id" name="nav_backup" />
+    <item type="id" name="recycler_apps" />
+    <item type="id" name="recycler_sections" />
+    <item type="id" name="text_clock" />
+    <item type="id" name="text_date" />
+    <item type="id" name="btn_launch" />
+    <item type="id" name="btn_favorite" />
+    <item type="id" name="btn_hide" />
+    <item type="id" name="slider_brightness" />
+    <item type="id" name="switch_overlay" />

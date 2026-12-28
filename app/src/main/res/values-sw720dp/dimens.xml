@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 720p TV profile -->
+    <dimen name="app_card_width">280dp</dimen>
+    <dimen name="app_card_height">360dp</dimen>
+    <dimen name="app_card_corner_radius">20dp</dimen>
+    <dimen name="app_card_elevation">6dp</dimen>
+    <dimen name="app_card_focused_elevation">20dp</dimen>
+    <dimen name="app_icon_size">100dp</dimen>
+    <dimen name="app_icon_focused_size">120dp</dimen>
+    <dimen name="section_header_height">48dp</dimen>
+    <dimen name="section_header_margin_top">20dp</dimen>
+    <dimen name="section_header_margin_start">32dp</dimen>
+    <dimen name="card_spacing_horizontal">24dp</dimen>
+    <dimen name="card_spacing_vertical">32dp</dimen>
+    <dimen name="app_name_text_size">16sp</dimen>
+    <dimen name="section_title_text_size">20sp</dimen>
+    <dimen name="focus_ring_stroke">3dp</dimen>
+    <dimen name="focus_ring_padding">10dp</dimen>
+    <dimen name="brightness_hud_size">200dp</dimen>
+    <dimen name="brightness_hud_corner">20dp</dimen>
+    <dimen name="settings_item_height">48dp</dimen>
+    <dimen name="settings_text_size">14sp</dimen>
+    <dimen name="toolbar_height">48dp</dimen>
+    <dimen name="margin_standard">20dp</dimen>
+    <dimen name="margin_small">10dp</dimen>
+    <dimen name="margin_large">32dp</dimen>
+</resources>

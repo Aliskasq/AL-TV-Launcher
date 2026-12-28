@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="sharedpref" path="." />
+    <include domain="database" path="al_tv_launcher.db" />
+    <include domain="file" path="backup" />
+    <exclude domain="sharedpref" path="auth_tokens" />
+</full-backup-content>
